@@ -1,0 +1,8 @@
+# Hugging Face Space runtime deps for the Orbis demo.
+# Pinned to the versions the reported numbers were produced with.
+gradio==6.24.0
+scikit-learn==1.9.0
+scipy==1.18.0
+pandas==3.0.5
+numpy==2.5.2
+joblib==1.5.3
