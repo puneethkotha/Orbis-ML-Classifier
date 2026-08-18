@@ -1,0 +1,36 @@
+# Orbis default configuration.
+#
+# The real dataset and the real human gold labels are NOT in this repo (they
+# contain real personal names). The defaults below point at private local paths
+# that will not exist on a fresh clone; override them with environment variables
+# (ORBIS_RAW_DATA, ORBIS_GOLD_DIR, ...) or a configs/local.toml that stays
+# gitignored. Tests and the demo use the shipped synthetic fixture in data/fixtures.
+
+[paths]
+# Private inputs (absent from the public repo on purpose):
+raw_data   = "~/orbis_private/all parents.dta"
+gold_dir   = "~/orbis_private/gold"
+# Shipped, safe-to-publish synthetic data:
+fixture_dir = "data/fixtures"
+# Generated artifacts:
+output_dir  = "output"
+models_dir  = "models"
+reports_dir = "reports"
+
+[columns]
+name_col    = "parent_name"
+country_col = "parent_cty"
+label_col   = "entity_type"
+id_col      = "parent_id"
+
+[params]
+# The 0.72 cutoff is retained only for reference/comparison. The serving path
+# uses the conformal layer, not this threshold.
+legacy_abstain_threshold = 0.72
+# Target per-class error rate for the conformal layer (5%).
+conformal_alpha = 0.05
+top_n_countries = 30
+random_state    = 42
+# "rf" = calibrated Random Forest baseline (default, runs on CPU).
+# "bge" = BGE-M3 embedding + light head candidate (needs model download).
+model_choice = "rf"

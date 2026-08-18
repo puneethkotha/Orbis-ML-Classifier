@@ -52,3 +52,31 @@ Thumbs.db
 # Local development
 node_modules/
 npm-debug.log*
+
+# ---------------------------------------------------------------------------
+# PRIVATE DATA -- real personal names. NEVER commit these to the public repo.
+# ---------------------------------------------------------------------------
+# The real ~1.18M-row source dataset:
+*.dta
+all parents.dta
+# The real human gold labels (any location):
+gold_v1.csv
+train_gold.csv
+val_gold.csv
+test_gold.csv
+data/gold/
+# Local, private config that points at the real data:
+configs/local.toml
+# Labeling harness working files (may contain real names):
+to_label.csv
+suggested.csv
+# Trained model artifacts (vocab derived from real names):
+models/
+*.pkl
+# Full-pipeline outputs (contain real names):
+output/
+CLASSIFIED_FINAL.csv
+
+# NOTE: data/fixtures/ (synthetic) and reports/ (aggregate numbers only) ARE
+# committed on purpose.
+
